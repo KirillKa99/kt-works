@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кирилл Третьяков — сайты и приложения</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="18 примеров работ. Экскурсии, аренда, расчёт стоимости, заявки и кабинеты. Каждый проект можно открыть в браузере.">
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Manrope;src:url('latin.woff2') format('woff2');font-weight:400 800;font-display:swap}
+@font-face{font-family:Manrope;src:url('cyrillic.woff2') format('woff2');font-weight:400 800;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}
+:root{--accent:#bd3b19;--ink:#192025;--muted:#505862;--line:#d6d9d8}
+*{box-sizing:border-box}
+body{background:#fcfcfa;color:var(--ink);font:500 16px/1.48 Manrope,Arial,sans-serif;margin:0 auto;width:min(1160px,91vw)}
+a,button{color:inherit;font:inherit;text-decoration:none}
+button{border:none;background:none;cursor:pointer;padding:0;touch-action:manipulation}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+header,.name,.title,.filters,.art,.heading,footer{display:flex;align-items:center}
+header,footer,.heading{justify-content:space-between}
+header{height:86px;border-bottom:1px solid var(--line);font-size:16px}
+.name{font-size:19px;font-weight:800;letter-spacing:-.04em;gap:12px}
+.name svg{width:44px;height:34px;fill:var(--accent)}
+h1,h2,p{margin:0}
+.title{display:flex;align-items:baseline;gap:12px;margin:36px 0 23px}
+h1{font-size:clamp(50px,5.2vw,76px);letter-spacing:-.068em;font-weight:750;line-height:1.13}
+#amount{align-self:flex-start;color:var(--accent);font-size:24px;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.filters{gap:5px 30px;flex-wrap:wrap;margin-bottom:28px}
+.filters button{font-weight:650;font-size:16px;min-height:44px;color:var(--muted);border-bottom:2px solid transparent;letter-spacing:-.015em}
+.filters button:hover,.filters button[aria-pressed=true]{color:var(--accent);border-bottom-color:currentColor}
+#grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:46px 26px}
+article{min-width:0}
+.work{display:block}
+.art{overflow:hidden;width:100%;aspect-ratio:1.65;justify-content:center;gap:5%;border-radius:12px;background:var(--paper);isolation:isolate}
+.art img{display:block;width:84%;height:auto;border-radius:4px;box-shadow:0 12px 32px #0f172a24,0 1px 3px #0f172a0d;transition:transform .32s ease}
+.art.pair img{width:28%;border-radius:7px}
+.heading{gap:14px;margin-top:16px}
+.heading svg{width:24px;height:24px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.9;transition:transform .2s}
+h2{font-size:clamp(20px,1.8vw,25px);font-weight:750;line-height:1.27;letter-spacing:-.04em}
+article p{font-size:16px;color:var(--muted);margin:7px 0 0;text-wrap:pretty;max-width:54ch}
+.extra{display:inline-block;font-size:15px;margin-top:10px;text-decoration:underline;text-underline-offset:4px}
+@media(hover:hover){
+.work:hover .heading,.extra:hover{color:var(--accent)}
+.work:hover .heading svg{transform:translate(2px,-2px)}
+.work:hover .art img{transform:scale(1.035)}
+}
+footer{padding:24px 0 38px;border-top:1px solid var(--line);margin-top:52px;color:var(--muted);gap:30px;font-size:14px}
+footer button{font-weight:700;color:var(--ink);min-height:44px;white-space:nowrap}
+footer button:hover{color:var(--accent)}
+@media(max-width:850px){.filters{column-gap:20px}#grid{gap:32px 18px}.heading{margin-top:13px}article p{font-size:15px}}
+@media(max-width:680px){
+body{width:min(100% - 34px,520px)}
+header{height:71px;font-size:13px}
+.name{font-size:16px;gap:7px;letter-spacing:-.035em}
+.name svg{width:34px;height:28px}
+header>span{max-width:99px;line-height:1.25;text-align:right}
+.title{margin:24px 0 13px;gap:8px}
+h1{font-size:clamp(40px,11vw,55px)}#amount{font-size:18px}
+.filters{gap:0 19px;margin-bottom:20px}
+.filters button{font-size:14px;min-height:41px}
+#grid{grid-template-columns:1fr;gap:33px}
+.art{border-radius:9px}.art img{box-shadow:0 6px 16px #0f172a22}
+.heading{margin-top:12px}.heading svg{width:21px;height:21px}
+h2{font-size:21px}article p{margin-top:5px}
+footer{margin-top:34px;gap:12px;font-size:13px;align-items:flex-start}
+}
+@media(max-width:356px){.name{font-size:15px}.name svg{width:27px}.filters{column-gap:14px}header>span{font-size:12px;max-width:79px}.filters button{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="name"><svg viewBox="0 0 46 32" aria-hidden="true"><path d="M1 1h7v11L19 1h9L14 15.6 28 31h-9L8 19v12H1zM30 1h15v7h-7v23h-7V8h-8z"/></svg>Кирилл Третьяков</div><span>Сайты и приложения</span></header>
+<main>
+<div class="title"><h1>Портфолио</h1><span id="amount" aria-live="polite">18</span></div>
+<nav aria-label="Сфера проекта" class="filters"><button aria-pressed="true">Все работы</button><button aria-pressed="false">Туризм</button><button aria-pressed="false">Услуги</button><button aria-pressed="false">Строительство</button><button aria-pressed="false">Сайты</button><button aria-pressed="false">Презентации</button></nav>
+<div id="grid"><article data-category="1"><a class="work" href="https://kirillka99.github.io/baku-city-tour/" target="_blank" rel="noopener noreferrer"><div class="art " style="--paper:#e5dbca"><img alt="" loading="eager" src="cover/1-0.jpg"></div><div class="heading"><h2>Экскурсия по Баку</h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div><p>Выберите трёх гостей и добавьте четвёртого. Цена за группу сменится на оплату с человека. С пятого гостя меняется и транспорт.</p></a></article>
+<article data-category="1"><a class="work" href="https://kirillka99.github.io/phuket-fast-track/" target="_blank" rel="noopener noreferrer"><div class="art pair" style="--paper:#b9d1c9"><img alt="" loading="eager" src="cover/2-0.jpg"><img alt="" loading="eager" src="cover/2-1.jpg"></div><div class="heading"><h2>Встреча в аэропорту Пхукета</h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div><p>Менеджер указывает число взрослых и возраст детей. Получает расчёт и готовый ответ семье на русском или английском.</p></a></article>
+<article data-category="1"><a class="work" href="https://kirillka99.github.io/peaches-y12/" target="_blank" rel="noopener noreferrer"><div class="art " style="--paper:#bbd3e8"><img alt="" loading="eager" src="cover/3-0.jpg"></div><div class="heading"><h2>Аренда катамарана Peaches</h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div><p>Гость видит итог за четыре или восемь часов с доплатой за большую компанию. В сообщении сохраняется код судна.</p></a></article>
+<article data-category="1"><a class="work" href="https://kirillka99.github.io/bigbear-return/" target="_blank" rel="noopener noreferrer"><div class="art pair" style="--paper:#ced8dd"><img alt="" loading="eager" src="cover/4-0.jpg"><img alt="" loading="eager" src="cover/4-1.jpg"></div><div class="heading"><h2>Возврат байка на Бали</h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div><p>Арендатор отмечает место на карте и время встречи. Сотрудник получает в заявке точные координаты.</p></a></article>
+<article data-category="1"><a class="work" href="https://kirillka99.github.io/yacht-enquiry/" target="_blank" rel="noopener noreferrer"><div class="art pair" style="--paper:#c5dedc"><img alt="" loading="lazy" src="cover/5-0.jpg"><img alt="" loading="lazy" src="cover/5-1.jpg"></div><div class="heading"><h2>Прогулка на яхте Song of Songs</h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div><p>При переходе по ссылке отеля его код остаётся в заявке вместе с датой, длительностью прогулки и числом гостей.</p></a></article>
+<article data-category="2"><a class="work" href="https://kirillka99.github.io/groteks-print/" target="_blank" rel="noopener noreferrer"><div class="art pair" style="--paper:#d7d9e8"><img alt="" loading="lazy" src="cover/6-0.jpg"><img alt="" loading="lazy" src="cover/6-1.jpg"></div><div class="heading"><h2>Печать визиток</h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div><p>Клиент выбирает бумагу, отделку и тираж. Менеджер видит макет, параметры печати и общую сумму в одной заявке.</p></a></article>
+<article data-category="3"><a class="work" href="https://kirillka99.github.io/mastergood-smeta/full/" target="_blank" rel="noopener noreferrer"><div class="art " style="--paper:#d3e1e5"><img alt="" loading="lazy" src="cover/7-0.jpg"></div><div class="heading"><h2>Смета на отделку квартиры</h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div><p>Поменяйте площадь одной комнаты или добавьте работы. Стоимость всей квартиры пересчитается с учётом проёмов.</p></a><a target="_blank" rel="noopener noreferrer" class="extra" href="https://kirillka99.github.io/mastergood-smeta/">Открыть короткую версию сметы ↗</a></article>
+<article data-category="2"><a class="work" href="https://kirillka99.github.io/ventilation-request-demo/" target="_blank" rel="noopener noreferrer"><div class="art " style="--paper:#deded6"><img alt="" loading="lazy" src="cover/8-0.jpg"></div><div class="heading"><h2>Осмотр вытяжки в кафе</h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div><p>Управляющий выбирает участок вентиляции, показывает доступ к нему и добавляет фото для выездной бригады.</p></a></article>
+<article data-category="3"><a class="work" href="https://kirillka99.github.io/teplo-priemka/" target="_blank" rel="noopener noreferrer"><div class="art pair" style="--paper:#c2b9ae"><img alt="" loading="lazy" src="cover/9-0.jpg"><img alt="" loading="lazy" src="cover/9-1.jpg"></div><div class="heading"><h2>Приёмка модульной бани</h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div><p>Заказчик проверяет модуль до отгрузки. В кабинете видно, сколько уже оплачено и какая сумма осталась за баню.</p></a></article>
+<article data-category="3"><a class="work" href="https://kirillka99.github.io/bp26-etap/" target="_blank" rel="noopener noreferrer"><div class="art pair" style="--paper:#b7c6d9"><img alt="" loading="lazy" src="cover/10-0.jpg"><img alt="" loading="lazy" src="cover/10-1.jpg"></div><div class="heading"><h2>Дневник стройки</h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div><p>Бригада добавляет снимки по дням. Заказчик получает фотоотчёт по текущему этапу строительства дома.</p></a></article>
+<article data-category="3"><a class="work" href="https://kirillka99.github.io/feliz-krovlya/" target="_blank" rel="noopener noreferrer"><div class="art pair" style="--paper:#d4dfeb"><img alt="" loading="lazy" src="cover/11-0.jpg"><img alt="" loading="lazy" src="cover/11-1.jpg"></div><div class="heading"><h2>Фото к акту скрытых работ</h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div><p>Перед закрытием кровли прораб видит, по какому слою ещё не хватает снимка для отчёта.</p></a></article>
+<article data-category="2"><a class="work" href="https://kirillka99.github.io/fes-zayavka/" target="_blank" rel="noopener noreferrer"><div class="art pair" style="--paper:#b7cdd2"><img alt="" loading="lazy" src="cover/12-0.jpg"><img alt="" loading="lazy" src="cover/12-1.jpg"></div><div class="heading"><h2>Заявка в стоматологию ФЭС</h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div><p>Пациент выбирает услугу и время для звонка. Администратор видит, по какому вопросу ему перезвонить.</p></a></article>
+<article data-category="4"><a class="work" href="https://kirillka99.github.io/soulwi-preview/" target="_blank" rel="noopener noreferrer"><div class="art " style="--paper:#dfcdb9"><img alt="" loading="lazy" src="cover/13-0.jpg"></div><div class="heading"><h2>Приложение SoulWi</h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div><p>Англоязычный сайт знакомит с дневником настроения и показывает экраны приложения для iPhone.</p></a></article>
+<article data-category="4"><a class="work" href="https://kirillka99.github.io/bronza-landing/" target="_blank" rel="noopener noreferrer"><div class="art " style="--paper:#e9ddc9"><img alt="" loading="lazy" src="cover/14-0.jpg"></div><div class="heading"><h2>Студия загара «Бронза»</h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div><p>Посетитель сравнивает услуги студии и выбирает удобный способ связи для записи.</p></a></article>
+<article data-category="4"><a class="work" href="https://kirillka99.github.io/real-estate-video-production/" target="_blank" rel="noopener noreferrer"><div class="art " style="--paper:#bac4d1"><img alt="" loading="lazy" src="cover/15-0.jpg"></div><div class="heading"><h2>Видеосъёмка недвижимости</h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div><p>Застройщик смотрит примеры роликов и выбирает формат съёмки для своего объекта.</p></a></article>
+<article data-category="2"><a class="work" href="video-brief/index.html" target="_blank" rel="noopener noreferrer"><div class="art " style="--paper:#cfcee2"><img alt="" loading="lazy" src="cover/16-0.jpg"></div><div class="heading"><h2>Бриф на видеоролик</h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div><p>Заказчик описывает задачу, выбирает длительность и проверяет предварительную стоимость. В этой версии отправка отключена.</p></a></article>
+<article data-category="5"><a class="work" href="https://kirillka99.github.io/ai-agance-global/" target="_blank" rel="noopener noreferrer"><div class="art " style="--paper:#d4c3b9"><img alt="" loading="lazy" src="cover/17-0.jpg"></div><div class="heading"><h2>Фестиваль «Ракета в Лето»</h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div><p>Веб-презентация для партнёров фестиваля с вариантами участия и размещения бренда.</p></a></article>
+<article data-category="5"><a class="work" href="https://kirillka99.github.io/telegram-market-offer/" target="_blank" rel="noopener noreferrer"><div class="art " style="--paper:#b7c3d6"><img alt="" loading="lazy" src="cover/18-0.jpg"></div><div class="heading"><h2>Публикации в Telegram</h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div><p>Пример коммерческого предложения с описанием этапов автоматизации и вариантов запуска.</p></a></article>
+</div>
+</main>
+<footer><span>Интерактивные примеры, макеты сайтов и веб-презентации. Каждый проект открывается в новой вкладке.</span><button id="up">Наверх ↑</button></footer>
+<script>
+const buttons=document.querySelectorAll('nav button');
+const cards=document.querySelectorAll('article');
+buttons.forEach((b,i)=>b.onclick=()=>{
+  buttons.forEach(other=>other.setAttribute('aria-pressed',String(other===b)));
+  let number=0;
+  cards.forEach(card=>{
+   card.hidden=i!==0&&card.dataset.category!==String(i);
+   if(!card.hidden)number++;
+  });
+  document.getElementById('amount').textContent=number;
+});
+document.getElementById('up').onclick=()=>{window.scrollTo(0,0);document.querySelector('[aria-pressed=true]').focus({preventScroll:true})};
+</script>
+</body></html>

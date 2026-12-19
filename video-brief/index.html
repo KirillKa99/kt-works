@@ -1,0 +1,1094 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Бриф и калькулятор стоимости видео</title>
+  <style>
+    :root {
+      --bg: #09101d;
+      --bg-2: #0f1729;
+      --card: rgba(16, 24, 41, 0.92);
+      --card-soft: rgba(255,255,255,0.04);
+      --text: #f5f7ff;
+      --muted: #aeb8d6;
+      --line: rgba(255,255,255,0.08);
+      --accent: #6f8bff;
+      --accent-2: #9b6dff;
+      --accent-3: #26d6a6;
+      --danger: #ff6b7c;
+      --shadow: 0 30px 80px rgba(0,0,0,0.34);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(111,139,255,0.22), transparent 26%),
+        radial-gradient(circle at top right, rgba(155,109,255,0.18), transparent 24%),
+        linear-gradient(180deg, var(--bg) 0%, #0b1220 38%, #0f1729 100%);
+      line-height: 1.45;
+    }
+    a { color: inherit; }
+    .wrap {
+      width: min(1240px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: rgba(9,16,29,0.74);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 12px 32px rgba(111,139,255,0.35);
+    }
+    .nav {
+      display: flex;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 14px;
+      flex-wrap: wrap;
+    }
+    .hero {
+      padding: 52px 0 24px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(330px, 0.85fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+    .glass {
+      background: rgba(16, 24, 41, 0.84);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+    }
+    .hero-main {
+      padding: 34px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-main::after {
+      content: "";
+      position: absolute;
+      inset: auto -80px -80px auto;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(38,214,166,0.18), transparent 66%);
+      pointer-events: none;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(111,139,255,0.12);
+      border: 1px solid rgba(111,139,255,0.24);
+      color: #d7deff;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(34px, 5vw, 62px);
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      max-width: 760px;
+    }
+    .hero p.lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 760px;
+    }
+    .hero-points {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 26px;
+    }
+    .point {
+      padding: 16px;
+      border-radius: 18px;
+      background: var(--card-soft);
+      border: 1px solid var(--line);
+    }
+    .point strong { display: block; margin-bottom: 8px; }
+    .point span { color: var(--muted); font-size: 14px; }
+    .hero-side {
+      padding: 24px;
+      display: grid;
+      gap: 16px;
+      align-content: start;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .btn {
+      border: 0;
+      border-radius: 16px;
+      padding: 15px 18px;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-primary {
+      color: white;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 18px 40px rgba(111,139,255,0.28);
+    }
+    .btn-secondary {
+      color: var(--text);
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.05);
+    }
+    .section-block {
+      margin-top: 24px;
+      padding: 30px;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: end;
+      margin-bottom: 20px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 30px;
+      letter-spacing: -0.02em;
+    }
+    .section-head p { color: var(--muted); margin: 8px 0 0; max-width: 760px; }
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .cards-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .card {
+      padding: 20px;
+      border-radius: 20px;
+      background: var(--card-soft);
+      border: 1px solid var(--line);
+    }
+    .card h3 { margin: 0 0 10px; font-size: 20px; }
+    .card p, .card li { color: var(--muted); }
+    .price-table {
+      display: grid;
+      gap: 12px;
+    }
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.035);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+    .price-row span { color: var(--muted); }
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+      margin: 24px 0 50px;
+    }
+    .form-shell { overflow: hidden; }
+    .form-header {
+      padding: 26px 28px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .form-header h2 { margin: 0; font-size: 28px; }
+    .progress-wrap { min-width: 280px; }
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .progress-bar {
+      height: 10px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      transition: width 0.2s ease;
+    }
+    .form-section {
+      padding: 26px 28px;
+      border-top: 1px solid var(--line);
+    }
+    .form-section:first-of-type { border-top: 0; }
+    .form-section h3 { margin: 0 0 10px; font-size: 23px; }
+    .form-section .sub { color: var(--muted); margin: 0 0 18px; }
+    .grid-2, .grid-3 {
+      display: grid;
+      gap: 14px;
+    }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    label.field {
+      display: block;
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    input, textarea, select {
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      padding: 15px 16px;
+      font: inherit;
+      outline: none;
+      transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: rgba(111,139,255,0.8);
+      box-shadow: 0 0 0 4px rgba(111,139,255,0.14);
+      background: rgba(255,255,255,0.06);
+    }
+    textarea { min-height: 120px; resize: vertical; }
+    .choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .chip {
+      position: relative;
+      min-width: 140px;
+    }
+    .chip input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+    .chip span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 54px;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.035);
+      transition: .2s ease;
+      text-align: center;
+    }
+    .chip input:checked + span {
+      border-color: rgba(111,139,255,0.65);
+      background: linear-gradient(135deg, rgba(111,139,255,0.22), rgba(155,109,255,0.20));
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06), 0 10px 28px rgba(111,139,255,0.16);
+    }
+    .chip input:hover + span { border-color: rgba(111,139,255,0.36); }
+    .step-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .mini-step {
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.03);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .mini-step strong { display: block; margin-bottom: 4px; color: var(--text); }
+    .side { display: grid; gap: 16px; }
+    .quote-box {
+      padding: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+    .calc-toggle {
+      width: 100%;
+      justify-content: space-between;
+    }
+    .calc-panel { display: none; }
+    .calc-panel.open { display: block; }
+    .quote-box h3 { margin: 0 0 8px; font-size: 24px; }
+    .quote-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #dffdf5;
+      background: rgba(38,214,166,0.12);
+      border: 1px solid rgba(38,214,166,0.22);
+      border-radius: 999px;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+    }
+    .quote-big {
+      font-size: clamp(34px, 5vw, 44px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin: 0;
+    }
+    .quote-note { color: var(--muted); margin-top: 8px; }
+    .breakdown {
+      padding: 0 22px 22px;
+      display: grid;
+      gap: 10px;
+    }
+    .line-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed rgba(255,255,255,0.08);
+      color: var(--muted);
+    }
+    .line-item strong { color: var(--text); }
+    .cta-box {
+      padding: 22px;
+      display: grid;
+      gap: 12px;
+    }
+    .btn-full { width: 100%; }
+    .hint {
+      font-size: 13px;
+      color: var(--muted);
+      padding: 0 22px 22px;
+    }
+    .live-box {
+      margin-top: 18px;
+      padding: 20px;
+      border-radius: 20px;
+      border: 1px solid rgba(111,139,255,0.34);
+      background: linear-gradient(135deg, rgba(111,139,255,0.13), rgba(155,109,255,0.12));
+    }
+    .live-box h4 { margin: 0 0 6px; font-size: 22px; }
+    .live-price {
+      font-size: 34px;
+      font-weight: 900;
+      margin: 4px 0 6px;
+    }
+    .success {
+      display: none;
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 14px;
+      background: rgba(38,214,166,0.12);
+      color: #c5ffef;
+      border: 1px solid rgba(38,214,166,0.26);
+    }
+    .result-summary {
+      display: none;
+      padding: 18px;
+      margin-top: 12px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .result-summary strong { color: var(--text); }
+    .danger {
+      background: rgba(255,107,124,0.12);
+      color: #ffd3da;
+      border-color: rgba(255,107,124,0.22);
+    }
+    .footer-note {
+      text-align: center;
+      color: var(--muted);
+      padding-bottom: 42px;
+      font-size: 14px;
+    }
+    @media (max-width: 1080px) {
+      .hero-grid, .cards-3, .cards-2 { grid-template-columns: 1fr; }
+      .hero-points, .step-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 720px) {
+      .grid-2, .grid-3, .hero-points, .step-grid { grid-template-columns: 1fr; }
+      .hero-main, .hero-side, .section-block, .form-header, .form-section { padding: 22px; }
+      .topbar-inner { align-items: start; }
+      .nav { font-size: 13px; }
+      .hero { padding-top: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">🎬</div>
+        <div>Бриф на видеоролик</div>
+      </div>
+      <div class="nav">
+        <a href="#pricing">Цены</a>
+        <a href="#how">Как это работает</a>
+        <a href="#brief">Бриф</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="glass hero-main">
+          <div class="eyebrow">⚡ Короткий бриф для быстрого старта по проекту</div>
+          <h1>Заполните бриф на видео и получите понятное предложение по вашей задаче</h1>
+          <p class="lead">Форма поможет быстро собрать все важные вводные, чтобы обсудить формат ролика, сроки, стоимость и следующий шаг без лишней переписки.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#brief">Заполнить бриф</a>
+            <a class="btn btn-secondary" href="#pricing">Смотреть цены</a>
+          </div>
+          <div class="hero-points">
+            <div class="point">
+              <strong>Понятный бриф</strong>
+              <span>Только нужные вопросы, чтобы быстро оценить задачу без лишней переписки.</span>
+            </div>
+            <div class="point">
+              <strong>Цена по желанию</strong>
+              <span>Если нужен ориентир по стоимости, можно отдельно открыть блок предварительного расчета.</span>
+            </div>
+            <div class="point">
+              <strong>Готовое описание</strong>
+              <span>Получившийся текст можно скопировать.</span>
+            </div>
+          </div>
+        </div>
+        <div class="glass hero-side">
+          <div class="card">
+            <h3>Что влияет на цену</h3>
+            <ul>
+              <li>длительность видео</li>
+              <li>базовое или динамичное видео</li>
+              <li>количество сцен</li>
+              <li>темп монтажа</li>
+              <li>наличие сценария</li>
+              <li>наличие материалов</li>
+              <li>субтитры, озвучка, графика, срочность</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Формат подходит для</h3>
+            <p>видеообзоров ЖК, земельных участков, общих роликов, рекламных видео, объектовых презентаций и контента для соцсетей.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="glass section-block" id="pricing">
+      <div class="section-head">
+        <div>
+          <h2>Прайс и логика расчета</h2>
+          <p>Клиент сразу понимает, почему одно видео стоит дешевле, а другое дороже. Это снимает лишние вопросы и делает оценку прозрачной.</p>
+        </div>
+      </div>
+      <div class="cards-2">
+        <div class="card">
+          <h3>Как понять разницу</h3>
+          <div class="cards-2">
+            <div class="card">
+              <h3>Базовое видео</h3>
+              <p>3–7 сцен, плавные переходы, кадры держатся дольше. Подходит для презентации, атмосферы и спокойной подачи.</p>
+            </div>
+            <div class="card">
+              <h3>Динамичное видео</h3>
+              <p>10–20+ сцен, частая смена кадров, более живой монтаж. Подходит для рекламы и привлечения внимания.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Базовые цены</h3>
+          <div class="price-table">
+            <div class="price-row"><span>15 сек, базовое видео</span><strong>4 000–6 000 ₽</strong></div>
+            <div class="price-row"><span>15 сек, динамичное видео</span><strong>6 000–8 000 ₽</strong></div>
+            <div class="price-row"><span>30–60 сек, базовое видео</span><strong>8 000–10 000 ₽</strong></div>
+            <div class="price-row"><span>30–60 сек, динамичное видео</span><strong>10 000–20 000 ₽</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="cards-3" style="margin-top:16px">
+        <div class="card">
+          <h3>Сценарий и ТЗ</h3>
+          <p>Готовый сценарий бесплатно, доработка +1 000–2 000 ₽, с нуля +2 000–5 000 ₽.</p>
+        </div>
+        <div class="card">
+          <h3>Материалы</h3>
+          <p>Если всё есть, без доплат. Если нужен поиск или генерация, +1 000–2 000 ₽.</p>
+        </div>
+        <div class="card">
+          <h3>Дополнительно</h3>
+          <p>Субтитры от 500 ₽. Срочность добавляет +20–50% к итоговому расчету.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="glass section-block" id="how">
+      <div class="section-head">
+        <div>
+          <h2>Как это работает</h2>
+          <p>Форма помогает быстро собрать задачу и заранее понять ориентир по стоимости до финального расчета.</p>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="mini-step"><strong>Шаг 1</strong>Вы выбираете формат, длительность и тип ролика.</div>
+        <div class="mini-step"><strong>Шаг 2</strong>Указываете сценарий, материалы и дополнительные элементы.</div>
+        <div class="mini-step"><strong>Шаг 3</strong>Если нужно, открываете блок предварительного расчета и смотрите ориентир по стоимости.</div>
+        <div class="mini-step"><strong>Шаг 4</strong>Проверьте текст и скопируйте готовый бриф.</div>
+      </div>
+    </section>
+
+    <div class="layout" id="brief">
+      <form id="briefForm" class="glass form-shell">
+        <div class="form-header">
+          <div>
+            <h2>Чёткий бриф для клиента</h2>
+            <div class="muted">Все нужные вопросы, без воды. Калькулятор можно открыть отдельно, если нужен ориентир по цене.</div>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-top"><span>Заполнение брифа</span><span id="progressText">0%</span></div>
+            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>1. Контакты</h3>
+          <p class="sub">Используйте вымышленные данные. Отправка отключена.</p>
+          <div class="grid-2">
+            <div>
+              <label class="field" for="fullName">Имя и фамилия</label>
+              <input id="fullName" name="fullName" placeholder="Например, Иван Петров" required />
+            </div>
+            <div>
+              <label class="field" for="phone">Телефон</label>
+              <input id="phone" name="phone" placeholder="+7 (999) 123-45-67" required />
+            </div>
+            <div>
+              <label class="field" for="telegram">Telegram / WhatsApp</label>
+              <input id="telegram" name="telegram" placeholder="@username или номер" />
+            </div>
+            <div>
+              <label class="field" for="company">Проект / компания</label>
+              <input id="company" name="company" placeholder="Название проекта" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>2. О проекте</h3>
+          <p class="sub">Чем точнее описание, тем точнее расчет и предложение по ролику.</p>
+          <div class="grid-2">
+            <div>
+              <label class="field" for="projectType">Что это за объект / продукт / услуга?</label>
+              <input id="projectType" name="projectType" placeholder="ЖК, земельный участок, бренд, услуга" />
+            </div>
+            <div>
+              <label class="field" for="goal">Цель видео</label>
+              <select id="goal" name="goal">
+                <option value="Презентация">Презентация</option>
+                <option value="Привлечение клиентов">Привлечение клиентов</option>
+                <option value="Реклама">Реклама</option>
+                <option value="Соцсети">Публикация в соцсетях</option>
+                <option value="Сайт / лендинг">Сайт / лендинг</option>
+                <option value="Отдел продаж">Отдел продаж</option>
+                <option value="Другое">Другое</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:14px">
+            <label class="field" for="taskDescription">Что именно нужно показать в видео?</label>
+            <textarea id="taskDescription" name="taskDescription" placeholder="Что обязательно показать, какой смысл донести, какой результат нужен"></textarea>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>3. Формат и динамика</h3>
+          <p class="sub">Здесь каждая ключевая настройка влияет на цену. Длительность, тип ролика, количество сцен и темп действительно меняют расчет.</p>
+          <div class="grid-3">
+            <div>
+              <label class="field">Длительность</label>
+              <div class="choices">
+                <label class="chip"><input type="radio" name="duration" value="15" checked><span>До 15 секунд</span></label>
+                <label class="chip"><input type="radio" name="duration" value="60"><span>30–60 секунд</span></label>
+              </div>
+            </div>
+            <div>
+              <label class="field">Тип видео</label>
+              <div class="choices">
+                <label class="chip"><input type="radio" name="videoType" value="basic" checked><span>Базовое</span></label>
+                <label class="chip"><input type="radio" name="videoType" value="dynamic"><span>Динамичное</span></label>
+              </div>
+            </div>
+            <div>
+              <label class="field">Формат</label>
+              <div class="choices">
+                <label class="chip"><input type="radio" name="format" value="9:16" checked><span>Вертикальный 9:16</span></label>
+                <label class="chip"><input type="radio" name="format" value="16:9"><span>Горизонтальный 16:9</span></label>
+                <label class="chip"><input type="radio" name="format" value="1:1"><span>Квадрат 1:1</span></label>
+              </div>
+              <div class="muted" style="margin-top:8px;font-size:13px">Формат сам по себе цену не меняет, но нужен для правильной подготовки ролика.</div>
+            </div>
+          </div>
+          <div class="grid-2" style="margin-top:14px">
+            <div>
+              <label class="field" for="sceneCount">Желаемое количество сцен</label>
+              <input id="sceneCount" name="sceneCount" type="number" min="1" max="50" placeholder="Например, 8" />
+            </div>
+            <div>
+              <label class="field" for="pace">Темп ролика</label>
+              <select id="pace" name="pace">
+                <option value="Спокойный">Спокойный</option>
+                <option value="Умеренный">Умеренный</option>
+                <option value="Быстрый">Быстрый</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>4. Сценарий и материалы</h3>
+          <p class="sub">Это один из ключевых факторов стоимости. При выборе каждой опции цена обновляется сразу.</p>
+          <div class="grid-2">
+            <div>
+              <label class="field">Сценарий / ТЗ</label>
+              <div class="choices">
+                <label class="chip"><input type="radio" name="scriptMode" value="ready" checked><span>Есть готовый</span></label>
+                <label class="chip"><input type="radio" name="scriptMode" value="refine"><span>Нужна доработка</span></label>
+                <label class="chip"><input type="radio" name="scriptMode" value="from_scratch"><span>Сценарий с нуля</span></label>
+              </div>
+            </div>
+            <div>
+              <label class="field">Материалы</label>
+              <div class="choices">
+                <label class="chip"><input type="radio" name="materialsMode" value="full" checked><span>Всё предоставляется</span></label>
+                <label class="chip"><input type="radio" name="materialsMode" value="partial"><span>Частично / нужен поиск</span></label>
+                <label class="chip"><input type="radio" name="materialsMode" value="none"><span>Нужно собирать с нуля</span></label>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:14px">
+            <label class="field" for="references">Референсы / примеры</label>
+            <textarea id="references" name="references" placeholder="Ссылки и комментарии, что именно нравится"></textarea>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>5. Дополнительные элементы</h3>
+          <p class="sub">Каждая галочка добавляет стоимость и сразу отражается в расчете.</p>
+          <div class="choices">
+            <label class="chip"><input type="checkbox" name="addons" value="subtitles"><span>Субтитры</span></label>
+            <label class="chip"><input type="checkbox" name="addons" value="voice"><span>Озвучка</span></label>
+            <label class="chip"><input type="checkbox" name="addons" value="music"><span>Музыка</span></label>
+            <label class="chip"><input type="checkbox" name="addons" value="logo"><span>Логотип в конце</span></label>
+            <label class="chip"><input type="checkbox" name="addons" value="cta"><span>CTA / контакты</span></label>
+            <label class="chip"><input type="checkbox" name="addons" value="infographics"><span>Инфографика</span></label>
+            <label class="chip"><input type="checkbox" name="addons" value="textAnimation"><span>Анимация текста</span></label>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>6. Сроки и финальные детали</h3>
+          <p class="sub">Срочность и способ согласования также влияют на итоговую цену и процесс.</p>
+          <div class="grid-2">
+            <div>
+              <label class="field">Срочность</label>
+              <div class="choices">
+                <label class="chip"><input type="radio" name="urgency" value="normal" checked><span>Обычные сроки</span></label>
+                <label class="chip"><input type="radio" name="urgency" value="medium"><span>2–3 дня</span></label>
+                <label class="chip"><input type="radio" name="urgency" value="high"><span>24 часа</span></label>
+              </div>
+            </div>
+            <div>
+              <label class="field" for="approval">Как удобнее согласовывать</label>
+              <select id="approval" name="approval">
+                <option value="Telegram">Telegram</option>
+                <option value="WhatsApp">WhatsApp</option>
+                <option value="Почта">Почта</option>
+                <option value="Созвон">Созвон</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:14px">
+            <label class="field" for="extraNotes">Дополнительная информация</label>
+            <textarea id="extraNotes" name="extraNotes" placeholder="Что важно учесть, чего избегать, какие ограничения есть"></textarea>
+          </div>
+          <div class="live-box">
+            <div class="muted">Предварительный расчет можно открыть отдельно</div>
+            <h4>Стоимость по желанию</h4>
+            <div class="live-price" id="bottomPriceRange">4 000–6 000 ₽</div>
+            <div class="muted" id="bottomPriceComment">Если нужен ориентир, откройте блок предварительного расчета. Если нет, просто заполните бриф.</div>
+          </div>
+        </div>
+      </form>
+
+      <aside class="glass side">
+        <div class="cta-box">
+          <button type="button" class="btn btn-secondary btn-full calc-toggle" id="toggleCalcBtn">Показать предварительный расчет <span id="toggleCalcIcon">+</span></button>
+          <div class="calc-panel" id="calcPanel">
+            <div class="quote-box">
+              <div class="quote-tag">● расчет по желанию</div>
+              <h3>Предварительный расчет</h3>
+              <p class="quote-big" id="priceRange">4 000–6 000 ₽</p>
+              <div class="quote-note" id="priceComment">Финальная стоимость уточняется после проверки брифа.</div>
+            </div>
+            <div class="breakdown" id="calcBreakdown"></div>
+          </div>
+          <button type="button" class="btn btn-primary btn-full" id="submitBtn">Посмотреть бриф</button>
+          <button type="button" class="btn btn-secondary btn-full" id="copyBtn">Скопировать заполненный бриф</button>
+          <button type="button" class="btn btn-secondary btn-full" id="resetBtn" style="display:none">Очистить бриф</button>
+          <div class="success" id="successBox">Предпросмотр брифа.</div>
+          <div class="result-summary" id="resultSummary"></div>
+        </div>
+        <div class="hint">Предпросмотр без отправки данных.</div>
+      </aside>
+    </div>
+
+    <section class="glass section-block" id="faq">
+      <div class="section-head">
+        <div>
+          <h2>FAQ</h2>
+          <p>Короткие ответы на вопросы, которые обычно задают перед заказом.</p>
+        </div>
+      </div>
+      <div class="cards-3">
+        <div class="card">
+          <h3>Почему цена не фиксированная?</h3>
+          <p>Потому что на стоимость сильно влияет не только длительность, но и динамика монтажа, готовность сценария, наличие материалов и доп. элементов.</p>
+        </div>
+        <div class="card">
+          <h3>Это точная цена?</h3>
+          <p>Нет, это предварительный ориентир. Финальная сумма уточняется после просмотра материалов и постановки задачи.</p>
+        </div>
+        <div class="card">
+          <h3>Что если у клиента нет материалов?</h3>
+          <p>Форма это учитывает. При выборе опции с поиском или сбором с нуля стоимость пересчитается автоматически.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-note">После заполнения брифа мы сможем быстрее понять задачу, определить объем работ и предложить оптимальный формат видео.</div>
+  </main>
+
+  <script>
+
+    const pricing = {
+      '15_basic': [4000, 6000],
+      '15_dynamic': [6000, 8000],
+      '60_basic': [8000, 10000],
+      '60_dynamic': [10000, 20000],
+      script: {
+        ready: [0, 0],
+        refine: [1000, 2000],
+        from_scratch: [2000, 5000]
+      },
+      materials: {
+        full: [0, 0],
+        partial: [1000, 2000],
+        none: [2000, 4000]
+      },
+      sceneCount: {
+        medium: [500, 1000],
+        high: [1500, 3000]
+      },
+      pace: {
+        calm: [0, 0],
+        medium: [500, 1000],
+        fast: [1000, 2500]
+      },
+      addons: {
+        subtitles: [500, 1000],
+        voice: [1000, 3000],
+        music: [500, 1000],
+        logo: [300, 700],
+        cta: [300, 700],
+        infographics: [500, 2000],
+        textAnimation: [500, 1500]
+      },
+      urgency: {
+        normal: 1,
+        medium: 1.2,
+        high: 1.5
+      }
+    };
+
+    const labels = {
+      subtitles: 'Субтитры',
+      voice: 'Озвучка',
+      music: 'Музыка',
+      logo: 'Логотип / финальный экран',
+      cta: 'CTA / контакты',
+      infographics: 'Инфографика',
+      textAnimation: 'Анимация текста'
+    };
+
+    const form = document.getElementById('briefForm');
+    const successBox = document.getElementById('successBox');
+    const progressFill = document.getElementById('progressFill');
+    const progressText = document.getElementById('progressText');
+    const resultSummary = document.getElementById('resultSummary');
+    const resetBtn = document.getElementById('resetBtn');
+    const toggleCalcBtn = document.getElementById('toggleCalcBtn');
+    const calcPanel = document.getElementById('calcPanel');
+    const toggleCalcIcon = document.getElementById('toggleCalcIcon');
+    let calculatorOpened = false;
+
+    function formatRub(value) {
+      return new Intl.NumberFormat('ru-RU').format(Math.round(value)) + ' ₽';
+    }
+
+    function getValues() {
+      const data = new FormData(form);
+      const addons = Array.from(document.querySelectorAll('input[name="addons"]:checked')).map(el => el.value);
+      return {
+        fullName: data.get('fullName') || '',
+        phone: data.get('phone') || '',
+        telegram: data.get('telegram') || '',
+        company: data.get('company') || '',
+        projectType: data.get('projectType') || '',
+        goal: data.get('goal') || '',
+        taskDescription: data.get('taskDescription') || '',
+        duration: data.get('duration') || '15',
+        videoType: data.get('videoType') || 'basic',
+        format: data.get('format') || '9:16',
+        sceneCount: data.get('sceneCount') || '',
+        pace: data.get('pace') || '',
+        scriptMode: data.get('scriptMode') || 'ready',
+        materialsMode: data.get('materialsMode') || 'full',
+        references: data.get('references') || '',
+        addons,
+        urgency: data.get('urgency') || 'normal',
+        approval: data.get('approval') || '',
+        extraNotes: data.get('extraNotes') || ''
+      };
+    }
+
+    function updateProgress(values) {
+      const fields = [values.fullName, values.phone, values.projectType, values.taskDescription, values.sceneCount, values.references, values.extraNotes];
+      let done = fields.filter(v => String(v).trim()).length;
+      done += values.duration ? 1 : 0;
+      done += values.videoType ? 1 : 0;
+      done += values.scriptMode ? 1 : 0;
+      done += values.materialsMode ? 1 : 0;
+      done += values.urgency ? 1 : 0;
+      const total = 12;
+      const percent = Math.min(100, Math.round(done / total * 100));
+      progressFill.style.width = percent + '%';
+      progressText.textContent = percent + '%';
+    }
+
+    function calculate() {
+      const values = getValues();
+      updateProgress(values);
+
+      let [min, max] = pricing[`${values.duration}_${values.videoType}`];
+      const breakdown = [];
+      breakdown.push(['Базовый пакет', `${formatRub(min)}–${formatRub(max)}`]);
+
+      const script = pricing.script[values.scriptMode];
+      min += script[0];
+      max += script[1];
+      breakdown.push(['Сценарий / ТЗ', script[0] || script[1] ? `${formatRub(script[0])}–${formatRub(script[1])}` : 'включено']);
+
+      const materials = pricing.materials[values.materialsMode];
+      min += materials[0];
+      max += materials[1];
+      breakdown.push(['Материалы', materials[0] || materials[1] ? `${formatRub(materials[0])}–${formatRub(materials[1])}` : 'включено']);
+
+      const scenes = Number(values.sceneCount || 0);
+      if (scenes >= 8 && scenes <= 12) {
+        min += pricing.sceneCount.medium[0];
+        max += pricing.sceneCount.medium[1];
+        breakdown.push(['Доплата за 8–12 сцен', `${formatRub(pricing.sceneCount.medium[0])}–${formatRub(pricing.sceneCount.medium[1])}`]);
+      } else if (scenes >= 13) {
+        min += pricing.sceneCount.high[0];
+        max += pricing.sceneCount.high[1];
+        breakdown.push(['Доплата за 13+ сцен', `${formatRub(pricing.sceneCount.high[0])}–${formatRub(pricing.sceneCount.high[1])}`]);
+      }
+
+      const paceKey = values.pace === 'Спокойный' ? 'calm' : values.pace === 'Умеренный' ? 'medium' : 'fast';
+      const pacePrice = pricing.pace[paceKey];
+      min += pacePrice[0];
+      max += pacePrice[1];
+      breakdown.push(['Темп ролика', pacePrice[0] || pacePrice[1] ? `${formatRub(pacePrice[0])}–${formatRub(pacePrice[1])}` : 'без доплаты']);
+
+      values.addons.forEach(key => {
+        const add = pricing.addons[key] || [0, 0];
+        min += add[0];
+        max += add[1];
+        breakdown.push([labels[key] || key, `${formatRub(add[0])}–${formatRub(add[1])}`]);
+      });
+
+      const mult = pricing.urgency[values.urgency] || 1;
+      let note = 'Финальная стоимость уточняется после проверки брифа.';
+      if (mult > 1) {
+        min *= mult;
+        max *= mult;
+        breakdown.push(['Срочность', `+${Math.round((mult - 1) * 100)}%`]);
+        note = values.urgency === 'medium'
+          ? 'Расчет включает наценку за ускоренный срок 2–3 дня.'
+          : 'Расчет включает наценку за срочный запуск в течение 24 часов.';
+      }
+
+      const formatted = `${formatRub(min)}–${formatRub(max)}`;
+      document.getElementById('priceRange').textContent = formatted;
+      document.getElementById('bottomPriceRange').textContent = formatted;
+      document.getElementById('priceComment').textContent = note;
+      document.getElementById('bottomPriceComment').textContent = calculatorOpened ? note : 'Если нужен ориентир, откройте блок предварительного расчета. Если нет, просто заполните бриф.';
+      document.getElementById('calcBreakdown').innerHTML = breakdown.map(([label, value]) => `<div class="line-item"><span>${label}</span><strong>${value}</strong></div>`).join('');
+
+      return { values, min, max, formatted };
+    }
+
+    function scrollToField(field) {
+      if (!field) return;
+      const top = field.getBoundingClientRect().top + window.pageYOffset - 110;
+      window.scrollTo({ top, behavior: 'smooth' });
+      setTimeout(() => field.focus({ preventScroll: true }), 220);
+    }
+
+    function getFirstMissingRequiredField(values) {
+      const checks = [
+        { ok: values.fullName.trim(), field: document.getElementById('fullName') },
+        { ok: values.phone.trim(), field: document.getElementById('phone') },
+        { ok: values.projectType.trim(), field: document.getElementById('projectType') },
+        { ok: values.taskDescription.trim(), field: document.getElementById('taskDescription') }
+      ];
+      const missing = checks.find(item => !item.ok);
+      return missing ? missing.field : null;
+    }
+
+    function buildMessage() {
+      const { values, formatted } = calculate();
+      return [
+        '🎬 <b>Новая заявка на видео</b>',
+        '',
+        `<b>Имя и фамилия:</b> ${values.fullName || '—'}`,
+        `<b>Телефон:</b> ${values.phone || '—'}`,
+        `<b>Telegram / WhatsApp:</b> ${values.telegram || '—'}`,
+        `<b>Проект / компания:</b> ${values.company || '—'}`,
+        '',
+        `<b>Тип проекта:</b> ${values.projectType || '—'}`,
+        `<b>Цель:</b> ${values.goal || '—'}`,
+        `<b>Описание задачи:</b> ${values.taskDescription || '—'}`,
+        '',
+        `<b>Длительность:</b> ${values.duration === '15' ? 'до 15 секунд' : '30–60 секунд'}`,
+        `<b>Тип видео:</b> ${values.videoType === 'basic' ? 'базовое' : 'динамичное'}`,
+        `<b>Формат:</b> ${values.format}`,
+        `<b>Количество сцен:</b> ${values.sceneCount || 'не указано'}`,
+        `<b>Темп:</b> ${values.pace || '—'}`,
+        '',
+        `<b>Сценарий / ТЗ:</b> ${values.scriptMode === 'ready' ? 'готовый' : values.scriptMode === 'refine' ? 'нужна доработка' : 'с нуля'}`,
+        `<b>Материалы:</b> ${values.materialsMode === 'full' ? 'всё предоставляется' : values.materialsMode === 'partial' ? 'частично / нужен поиск' : 'нужно собирать с нуля'}`,
+        `<b>Референсы:</b> ${values.references || '—'}`,
+        '',
+        `<b>Дополнительно:</b> ${values.addons.length ? values.addons.map(v => labels[v] || v).join(', ') : 'нет'}`,
+        `<b>Срочность:</b> ${values.urgency === 'normal' ? 'обычные сроки' : values.urgency === 'medium' ? '2–3 дня' : '24 часа'}`,
+        `<b>Согласование:</b> ${values.approval || '—'}`,
+        `<b>Дополнительная информация:</b> ${values.extraNotes || '—'}`,
+        '',
+        `💰 <b>Предварительная стоимость:</b> ${calculatorOpened ? formatted : 'не запрашивалась'}`
+      ].join('\n');
+    }
+
+    form.addEventListener('input', calculate);
+    calculate();
+
+    toggleCalcBtn.addEventListener('click', () => {
+      calculatorOpened = !calculatorOpened;
+      calcPanel.classList.toggle('open', calculatorOpened);
+      toggleCalcIcon.textContent = calculatorOpened ? '−' : '+';
+      toggleCalcBtn.childNodes[0].textContent = calculatorOpened ? 'Скрыть предварительный расчет ' : 'Показать предварительный расчет ';
+      calculate();
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      const text = buildMessage().replace(/<[^>]+>/g, '');
+      await navigator.clipboard.writeText(text);
+      successBox.className = 'success';
+      successBox.style.display = 'block';
+      successBox.textContent = 'Заполненный бриф скопирован в буфер обмена.';
+    });
+
+    resetBtn.addEventListener('click', () => {
+      form.reset();
+      calculatorOpened = false;
+      calcPanel.classList.remove('open');
+      toggleCalcIcon.textContent = '+';
+      toggleCalcBtn.childNodes[0].textContent = 'Показать предварительный расчет ';
+      calculate();
+      successBox.style.display = 'none';
+      resultSummary.style.display = 'none';
+      resultSummary.innerHTML = '';
+      resetBtn.style.display = 'none';
+      document.getElementById('submitBtn').style.display = 'inline-flex';
+      window.scrollTo({ top: document.getElementById('brief').offsetTop - 70, behavior: 'smooth' });
+    });
+
+    form.addEventListener('submit', event=>event.preventDefault());
+    document.getElementById('submitBtn').addEventListener('click', () => {
+      calculate();
+      successBox.className='success';
+      successBox.style.display='block';
+      successBox.textContent='Предпросмотр. Ничего не отправлено.';
+      resultSummary.style.display='block';
+      resultSummary.style.whiteSpace='pre-wrap';
+      resultSummary.textContent=buildMessage().replace(/<[^>]+>/g,'');
+      resetBtn.style.display='inline-flex';
+    });
+  </script>
+</body></html>
